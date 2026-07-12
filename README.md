@@ -25,21 +25,3 @@
 
 ---
 <!-- [![](https://komarev.com/ghpvc/?username=mohdsamad83&icon=0&color=0)](https://visitcount.itsvg.in) -->
-
-## 🔭 I'm currently working on
-Building AI-powered educational platforms and production-grade ML applications.
-
-## 👯 I'm looking to collaborate on
-AI • Open Source • Full-Stack Engineering • EdTech.
-
-## 🤝 I'm looking for help with
-Production ML, Distributed Systems, and LLM Infrastructure.
-
-## 🌱 I'm currently learning
-LLMs, RAG Systems, AI Agents, and Software Architecture.
-
-## 💬 Ask me about
-Python • Flask • Machine Learning • System Design • Product Engineering.
-
-## ⚡ Fun fact
-🏆 AIR 4 in the IIT Madras BS National Python Programming Competition (2024).
