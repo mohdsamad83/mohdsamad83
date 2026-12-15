@@ -1,0 +1,35 @@
+name: Update profile city and cat
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # every day, 06:00 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/profile.yml"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 3D city with stats
+        run: python3 scripts/city.py ${{ github.repository_owner }} profile/city-3d.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cat on the contribution graph
+        run: python3 scripts/cat.py ${{ github.repository_owner }} profile/cat.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git commit -m "Update profile city and cat" || exit 0
+          git push
